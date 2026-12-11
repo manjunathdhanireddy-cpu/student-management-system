@@ -1,0 +1,98 @@
+[
+  {
+    "id": "1",
+    "rollNo": "22SN1A0501",
+    "fullName": "Manjunath Reddy Dhanireddy",
+    "email": "manjunath.reddy@sreenidhi.edu.in",
+    "phone": "+91 9876543210",
+    "department": "Computer Science",
+    "semester": 6,
+    "cgpa": 9.42,
+    "attendance": 94.5,
+    "status": "Active"
+  },
+  {
+    "id": "2",
+    "rollNo": "22SN1A0502",
+    "fullName": "Aarav Sharma",
+    "email": "aarav.sharma@sreenidhi.edu.in",
+    "phone": "+91 9845123456",
+    "department": "Computer Science",
+    "semester": 6,
+    "cgpa": 8.85,
+    "attendance": 91.0,
+    "status": "Active"
+  },
+  {
+    "id": "3",
+    "rollNo": "22SN1A1201",
+    "fullName": "Ananya Iyer",
+    "email": "ananya.iyer@sreenidhi.edu.in",
+    "phone": "+91 9712345678",
+    "department": "Information Technology",
+    "semester": 5,
+    "cgpa": 9.15,
+    "attendance": 96.0,
+    "status": "Active"
+  },
+  {
+    "id": "4",
+    "rollNo": "22SN1A0401",
+    "fullName": "Rohan Verma",
+    "email": "rohan.verma@sreenidhi.edu.in",
+    "phone": "+91 9923456789",
+    "department": "Electronics & Communication",
+    "semester": 4,
+    "cgpa": 8.40,
+    "attendance": 87.5,
+    "status": "Active"
+  },
+  {
+    "id": "5",
+    "rollNo": "22SN1A7201",
+    "fullName": "Pooja Hegde",
+    "email": "pooja.hegde@sreenidhi.edu.in",
+    "phone": "+91 9834567890",
+    "department": "Data Science & AI",
+    "semester": 6,
+    "cgpa": 9.55,
+    "attendance": 98.0,
+    "status": "Active"
+  },
+  {
+    "id": "6",
+    "rollNo": "22SN1A0301",
+    "fullName": "Vikramaditya Rao",
+    "email": "vikram.rao@sreenidhi.edu.in",
+    "phone": "+91 9811223344",
+    "department": "Mechanical Engineering",
+    "semester": 6,
+    "cgpa": 7.90,
+    "attendance": 82.0,
+    "status": "Active"
+  },
+  {
+    "id": "7",
+    "rollNo": "21SN1A0588",
+    "fullName": "Sneha Kulkarni",
+    "email": "sneha.k@sreenidhi.edu.in",
+    "phone": "+91 9744556677",
+    "department": "Computer Science",
+    "semester": 8,
+    "cgpa": 9.20,
+    "attendance": 95.0,
+    "status": "Graduated"
+  },
+  {
+    "id": "8",
+    "rollNo": "22SN1A1245",
+    "fullName": "Karthik Nair",
+    "email": "karthik.nair@sreenidhi.edu.in",
+    "phone": "+91 9655443322",
+    "department": "Information Technology",
+    "semester": 5,
+    "cgpa": 6.85,
+    "attendance": 68.0,
+    "status": "Inactive"
+  }
+]

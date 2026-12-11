@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AICTE - EduSkills Virtual Internship Project Report | Student Management System</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Source+Code+Pro:wght@400;600&display=swap');
+
+    body {
+      background-color: #525659;
+      font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+      color: #111827;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Top Action Bar */
+    .action-bar {
+      background: #1e293b;
+      padding: 12px 24px;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Page Container (mimicking A4 document) */
+    .report-sheet {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 25px auto;
+      padding: 22mm 20mm;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      position: relative;
+      box-sizing: border-box;
+      border: 2px solid #1e293b;
+    }
+
+    /* Page Header and Footer */
+    .sheet-meta-footer {
+      position: absolute;
+      bottom: 8mm;
+      left: 20mm;
+      right: 20mm;
+      font-size: 8pt;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 4px;
+    }
+
+    /* Page Break */
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .report-title {
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .section-title {
+      font-size: 14pt;
+      font-weight: 700;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 6px;
+      margin-top: 24px;
+      margin-bottom: 14px;
+    }
+
+    p, li {
+      font-size: 10.5pt;
+      line-height: 1.65;
+      text-align: justify;
+      color: #334155;
+    }
+
+    .code-snippet {
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 8.5pt;
+      color: #0f172a;
+      line-height: 1.45;
+      margin: 12px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media print {
+      body {
+        background: transparent !important;
+      }
+      .action-bar {
+        display: none !important;
+      }
+      .report-sheet {
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        min-height: 100vh !important;
+        padding: 15mm 15mm !important;
+      }
+      .page-break {
+        page-break-after: always !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & PDF Export Toolbar -->
+  <div class="action-bar d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-3">
+      <a href="index.html" class="btn btn-outline-light btn-sm rounded-pill px-3">
+        <i class="bi bi-arrow-left me-1"></i> Back to Live App
+      </a>
+      <span class="fw-semibold">AICTE - EduSkills Project Report: Student Management System</span>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-warning btn-sm fw-bold px-3 shadow" onclick="window.print()">
+        <i class="bi bi-printer-fill me-1"></i> Print / Save as PDF
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 1: COVER PAGE ==================== -->
+  <div class="report-sheet page-break">
+    <div class="text-center pt-5">
+      <h3 class="fw-bold tracking-wide text-uppercase" style="letter-spacing: 1.5px;">AICTE - EDUSKILLS VIRTUAL INTERNSHIP</h3>
+      <h4 class="fw-bold mt-2" style="letter-spacing: 2px;">PROJECT REPORT</h4>
+
+      <div class="my-5 py-4">
+        <span class="text-muted text-uppercase fs-6">A Full-Stack Project On</span>
+        <h1 class="display-6 fw-bolder text-primary mt-2">"Student Management System"</h1>
+        <p class="text-muted mt-2">An Integrated Web Application &amp; Academic Records Engine</p>
+      </div>
+
+      <div class="mt-4 text-center">
+        <h6 class="fw-bold text-uppercase text-secondary" style="letter-spacing: 1px;">SUBMITTED BY:</h6>
+        <p class="mb-0 fw-semibold fs-5 text-dark">Manjunath Reddy Dhanireddy</p>
+        <p class="mb-0 text-muted">Program: B.Tech</p>
+        <p class="text-muted">Branch: B.Tech (Computer Science and Engineering)</p>
+      </div>
+
+      <div class="mt-4 text-center">
+        <h6 class="fw-bold text-uppercase text-secondary" style="letter-spacing: 1px;">SUBMITTED TO:</h6>
+        <h5 class="fw-bold text-dark">Sreenidhi Institute of Science &amp; Technology</h5>
+      </div>
+
+      <div class="mt-4 pt-2">
+        <h6 class="fw-bold text-uppercase text-secondary" style="letter-spacing: 1px;">Internship Details:</h6>
+        <p class="mb-1 text-muted"><strong>AICTE Student ID:</strong> STU6900b70370ce51761654531</p>
+        <p class="mb-1 text-muted"><strong>Internship Duration:</strong> 8 Weeks (Jun 2026 - Jul 2026)</p>
+        <p class="text-muted"><strong>Supported by:</strong> EduSkills Academy</p>
+      </div>
+
+      <div class="mt-4">
+        <h6 class="fw-bold text-uppercase text-secondary" style="letter-spacing: 1px;">Under the Guidance of:</h6>
+        <p class="fw-bold mb-0 text-dark">Sagarabala Behera</p>
+        <p class="text-muted">Mentor, EduSkills Academy</p>
+      </div>
+    </div>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Cover Page</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 2: CERTIFICATE & DECLARATION ==================== -->
+  <div class="report-sheet page-break">
+    <div class="text-center mb-4">
+      <h4 class="fw-bold text-uppercase" style="letter-spacing: 1.5px; border-bottom: 2px solid #000; padding-bottom: 8px;">TO WHOMSOEVER IT MAY CONCERN</h4>
+    </div>
+
+    <p class="mt-4">
+      This is to certify that Mr./Ms. <strong>Manjunath Reddy Dhanireddy</strong>, a student of <strong>Sreenidhi Institute of Science &amp; Technology</strong>, has successfully completed the <strong>8-Week (Jun 2026 - Jul 2026) AICTE – EduSkills Virtual Internship Program</strong>.
+    </p>
+
+    <p>
+      During the internship, he/she worked on the project titled <strong>"Student Management System"</strong>. His/her performance during the internship was found to be satisfactory, and he/she demonstrated good technical and professional skills in Full-Stack Web Development, including HTML5, CSS3, Bootstrap, JavaScript, Core Java, Spring Boot, Hibernate, and MySQL.
+    </p>
+
+    <p>We wish him/her success in future endeavors.</p>
+
+    <div class="mt-5 pt-3">
+      <p class="fw-bold mb-1">Sagarabala Behera</p>
+      <p class="text-muted mb-0">Mentor, EduSkills Academy</p>
+      <p class="text-muted">Date: 28-09-2026</p>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="text-center mb-4">
+      <h4 class="fw-bold text-uppercase" style="letter-spacing: 1.5px; border-bottom: 2px solid #000; padding-bottom: 8px;">DECLARATION</h4>
+    </div>
+
+    <p class="mt-4">
+      I hereby declare that the work presented in this Online Virtual Internship Project Report entitled <strong>"Student Management System"</strong> is my original work carried out under the guidance of my industry mentor <strong>Sagarabala Behera</strong> and faculty guides at <strong>Sreenidhi Institute of Science &amp; Technology</strong>.
+    </p>
+
+    <p>
+      This work has not been submitted earlier for the award of any degree or diploma to any university or institution.
+    </p>
+
+    <div class="mt-5 pt-4">
+      <p class="fw-bold mb-1">Manjunath Reddy Dhanireddy</p>
+      <p class="text-muted mb-0">(Signature)</p>
+      <p class="text-muted">Date: 28-09-2026</p>
+    </div>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 1</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 3: ACKNOWLEDGEMENT & ABSTRACT ==================== -->
+  <div class="report-sheet page-break">
+    <div class="text-center mb-4">
+      <h4 class="fw-bold text-uppercase" style="letter-spacing: 1.5px; border-bottom: 2px solid #000; padding-bottom: 8px;">ACKNOWLEDGEMENT</h4>
+    </div>
+
+    <p class="mt-4">
+      I express my sincere gratitude to <strong>AICTE (All India Council for Technical Education)</strong> &amp; <strong>EduSkills Academy</strong> for providing me with the opportunity to undertake this online virtual internship program.
+    </p>
+
+    <p>
+      I would like to thank my industry mentor <strong>Sagarabala Behera</strong> for his/her valuable guidance, continuous support, and technical insights throughout the internship period. The structured 8-week curriculum enabled me to build a strong foundation in modern enterprise software engineering.
+    </p>
+
+    <p>
+      I am also thankful to the Department of <strong>B.Tech (Computer Science and Engineering)</strong> at <strong>Sreenidhi Institute of Science &amp; Technology</strong> for their constant encouragement, facilities, and academic support.
+    </p>
+
+    <hr class="my-5">
+
+    <div class="text-center mb-4">
+      <h4 class="fw-bold text-uppercase" style="letter-spacing: 1.5px; border-bottom: 2px solid #000; padding-bottom: 8px;">ABSTRACT</h4>
+    </div>
+
+    <p class="mt-4">
+      The <strong>Student Management System (SMS)</strong> is a comprehensive software application developed to automate, streamline, and centralize academic record-keeping in educational institutions. Managing student personal information, department enrollments, academic performance (CGPA), and attendance percentages manually often leads to data redundancy, calculation errors, and administrative delays.
+    </p>
+
+    <p>
+      This project implements a full-stack solution encompassing frontend web development and backend enterprise architecture. The user interface is engineered using <strong>HTML5, CSS3, Bootstrap 5, and JavaScript/jQuery</strong>, delivering an intuitive single-page dashboard featuring dynamic charts, instant search, department filters, and LocalStorage caching. On the backend, an enterprise-grade <strong>Spring Boot REST API</strong> with <strong>Hibernate ORM</strong> and <strong>MySQL</strong> provides ACID-compliant data persistence, strict data validation, and modular CRUD operations. The solution ensures zero external operational friction, rapid deployment via VS Code Live Server, and scalable integration capabilities.
+    </p>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 2</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 4: TABLE OF CONTENTS ==================== -->
+  <div class="report-sheet page-break">
+    <div class="text-center mb-4">
+      <h4 class="fw-bold text-uppercase" style="letter-spacing: 1.5px; border-bottom: 2px solid #000; padding-bottom: 8px;">TABLE OF CONTENTS</h4>
+    </div>
+
+    <table class="table table-borderless mt-4 fs-6">
+      <tbody>
+        <tr class="border-bottom">
+          <td class="fw-bold">1. Introduction</td>
+          <td class="text-end fw-semibold">4</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">2. Organization Profile (EduSkills Academy)</td>
+          <td class="text-end fw-semibold">4</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">3. Internship Overview &amp; 8-Week Curriculum Breakdown</td>
+          <td class="text-end fw-semibold">5</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">4. Problem Statement &amp; Objectives</td>
+          <td class="text-end fw-semibold">6</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">5. Project Description &amp; Methodology</td>
+          <td class="text-end fw-semibold">6</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">6. Tools &amp; Technologies Used</td>
+          <td class="text-end fw-semibold">7</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">7. Implementation &amp; Results (Core Modules)</td>
+          <td class="text-end fw-semibold">8</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="ps-4 text-muted">Problem Module 1: Student Registration &amp; Validation Engine</td>
+          <td class="text-end text-muted">8</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="ps-4 text-muted">Problem Module 2: Dynamic Search &amp; Filter Classifier</td>
+          <td class="text-end text-muted">9</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="ps-4 text-muted">Problem Module 3: Academic CGPA &amp; Attendance Analytics Engine</td>
+          <td class="text-end text-muted">10</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="ps-4 text-muted">Problem Module 4: Spring Boot RESTful Controller</td>
+          <td class="text-end text-muted">11</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="ps-4 text-muted">Problem Module 5: Hibernate JPA Entity &amp; MySQL Schema</td>
+          <td class="text-end text-muted">12</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">8. Learning Outcomes</td>
+          <td class="text-end fw-semibold">13</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">9. Challenges Faced &amp; Solutions</td>
+          <td class="text-end fw-semibold">13</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">10. Conclusion</td>
+          <td class="text-end fw-semibold">14</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">11. Future Scope</td>
+          <td class="text-end fw-semibold">14</td>
+        </tr>
+        <tr class="border-bottom">
+          <td class="fw-bold">12. References</td>
+          <td class="text-end fw-semibold">15</td>
+        </tr>
+        <tr>
+          <td class="fw-bold">13. Annexure</td>
+          <td class="text-end fw-semibold">15</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 3</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 5: SECTIONS 1, 2, 3 ==================== -->
+  <div class="report-sheet page-break">
+    <div class="section-title">1. Introduction</div>
+    <p>
+      Industry-oriented learning through internships plays a crucial role in bridging the gap between academic knowledge and real-world applications. This online virtual internship under the auspices of AICTE and EduSkills Academy provided extensive hands-on exposure to full-stack web and enterprise software development, culminating in the design and delivery of the <strong>Student Management System</strong>.
+    </p>
+
+    <div class="section-title">2. Organization Profile</div>
+    <p><strong>Organization Name:</strong> EduSkills Academy</p>
+    <p><strong>Domain:</strong> EdTech &amp; Skill Development</p>
+    <p><strong>Services:</strong> Virtual Internships, Industry Certifications, Faculty Enablement Programs</p>
+    <p><strong>Vision:</strong> To empower engineering and technical students with industry-relevant skills and practical project experience to enhance employability.</p>
+
+    <div class="section-title">3. Internship Overview &amp; Curriculum Breakdown</div>
+    <p>
+      The internship was structured across 8 intensive weeks covering foundational to enterprise-grade technologies:
+    </p>
+
+    <table class="table table-bordered table-sm fs-xs mt-3">
+      <thead class="table-light">
+        <tr>
+          <th style="width: 15%;">Week</th>
+          <th style="width: 25%;">Module</th>
+          <th>Description &amp; Key Focus Areas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Week 1</strong></td>
+          <td>HTML5 Fundamentals</td>
+          <td>Page structure, semantic elements, registration forms, data tables, and foundational layout.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 2</strong></td>
+          <td>CSS3 Styling</td>
+          <td>Selectors, CSS Box Model, flexbox, CSS grid, responsive UI design, and color palettes.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 3</strong></td>
+          <td>Bootstrap 5 Framework</td>
+          <td>Responsive grid systems, card components, interactive modal dialogs, and utility classes.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 4</strong></td>
+          <td>JavaScript &amp; jQuery</td>
+          <td>DOM manipulation, event handling, dynamic table rendering, filtering, and LocalStorage CRUD.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 5</strong></td>
+          <td>Core Java</td>
+          <td>OOP principles (Encapsulation, Inheritance), Java Collections Framework, and exception handling.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 6</strong></td>
+          <td>Advanced Java</td>
+          <td>JDBC database connectivity, PreparedStatements, Servlets, and multi-tier principles.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 7</strong></td>
+          <td>Spring &amp; Spring Boot</td>
+          <td>Inversion of Control (IoC), Dependency Injection, and building REST APIs with Spring Boot.</td>
+        </tr>
+        <tr>
+          <td><strong>Week 8</strong></td>
+          <td>Hibernate, MySQL &amp; Git</td>
+          <td>Object Relational Mapping (ORM), JPA annotations, MySQL persistence, and Git version control.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 4</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 6: SECTIONS 4, 5, 6 ==================== -->
+  <div class="report-sheet page-break">
+    <div class="section-title">4. Problem Statement &amp; Objectives</div>
+    <p><strong>Problem Statement:</strong></p>
+    <p>
+      Academic institutions frequently grapple with fragmented methods for recording student data, relying on paper ledgers or disparate spreadsheets. This leads to issues such as duplicate enrollment numbers, misplaced student contact records, lack of real-time attendance monitoring, and slow grade analytics computation. The objective of this project is to create an integrated, secure, and intuitive <strong>Student Management System</strong> that allows academic departments to manage student registrations, update academic metrics, analyze performance distributions, and maintain persistent records.
+    </p>
+
+    <p><strong>Objectives:</strong></p>
+    <ul>
+      <li>To build a responsive, user-friendly single-page web interface utilizing modern HTML5, CSS3, and Bootstrap 5.</li>
+      <li>To implement client-side CRUD capabilities with dynamic DOM updates, data validation, and persistent browser storage.</li>
+      <li>To architect an enterprise backend using Spring Boot REST controllers, Hibernate ORM, and MySQL database persistence.</li>
+      <li>To provide statistical summaries including department-wise student distribution and CGPA performance metrics using Chart.js.</li>
+    </ul>
+
+    <div class="section-title">5. Project Description &amp; Methodology</div>
+    <p>
+      The development followed an agile, modular approach aligned with the 8-week curriculum. The system is partitioned into two cooperating layers:
+    </p>
+    <ol>
+      <li><strong>Frontend Client Layer:</strong> Built with semantic HTML, custom CSS styling, Bootstrap components, and vanilla JavaScript/jQuery. It handles student form submissions, live search filtering, modal presentations, and client-side persistence via the browser's LocalStorage API.</li>
+      <li><strong>Backend Enterprise Service Layer:</strong> Engineered using Spring Boot, JPA/Hibernate entities, and MySQL relational tables. It provides clean REST endpoints for full-stack integration and cross-origin communication.</li>
+    </ol>
+
+    <div class="section-title">6. Tools &amp; Technologies Used</div>
+    <ul>
+      <li><strong>Frontend Technologies:</strong> HTML5, CSS3, Bootstrap 5.3, JavaScript (ES6+), jQuery 3.7, Chart.js 4.4, Bootstrap Icons.</li>
+      <li><strong>Backend Frameworks:</strong> Java JDK 17, Spring Boot 3.x, Spring Data JPA, Hibernate ORM.</li>
+      <li><strong>Database &amp; Storage:</strong> MySQL Database 8.0, Browser LocalStorage API.</li>
+      <li><strong>Development Environment:</strong> Visual Studio Code, Live Server Extension, Git &amp; GitHub.</li>
+    </ul>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 5</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 7: MODULE 1 ==================== -->
+  <div class="report-sheet page-break">
+    <div class="section-title">7. Implementation &amp; Source Code Modules</div>
+    <h5 class="fw-bold mt-3 text-primary">Problem Module 1: Student Registration &amp; Input Validation</h5>
+    <p>
+      <strong>Description:</strong> Develop an interactive modal form and validation mechanism that captures essential student attributes (Roll Number, Full Name, Email, Department, Semester, CGPA, and Attendance). Roll Numbers must remain strictly unique to prevent duplicated academic profiles.
+    </p>
+
+    <div class="code-snippet">// JavaScript Implementation: Registration & Duplicate Checking
+function handleStudentFormSubmit(event) {
+  event.preventDefault();
+  const id = document.getElementById('studentId').value;
+  const rollNo = document.getElementById('rollNo').value.trim();
+  const fullName = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const department = document.getElementById('department').value;
+  const semester = parseInt(document.getElementById('semester').value);
+  const cgpa = parseFloat(document.getElementById('cgpa').value);
+  const attendance = parseFloat(document.getElementById('attendance').value);
+  const status = document.getElementById('status').value;
+
+  if (id) {
+    // Update existing record
+    const idx = students.findIndex(s => s.id === id);
+    if (idx !== -1) {
+      students[idx] = { ...students[idx], fullName, email, department, semester, cgpa, attendance, status };
+      showToast(`Student ${fullName} updated successfully!`);
+    }
+  } else {
+    // Check for duplicate Roll Number
+    if (students.some(s => s.rollNo.toLowerCase() === rollNo.toLowerCase())) {
+      alert(`Student with Roll Number "${rollNo}" already exists!`);
+      return;
+    }
+    const newStudent = { id: Date.now().toString(), rollNo, fullName, email, department, semester, cgpa, attendance, status };
+    students.unshift(newStudent);
+    showToast(`New student ${fullName} registered successfully!`);
+  }
+
+  saveToLocalStorage();
+  studentModalInstance.hide();
+  renderStudentTable();
+  updateDashboardMetrics();
+  updateCharts();
+}</div>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 6</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 8: MODULE 2 ==================== -->
+  <div class="report-sheet page-break">
+    <h5 class="fw-bold text-primary">Problem Module 2: Dynamic Search &amp; Multi-Criteria Filter Classifier</h5>
+    <p>
+      <strong>Description:</strong> Implement real-time client-side search filtering that updates the DOM instantly upon keystroke. The filter evaluates partial string matching across student name, roll number, department, and email, combined with status and branch dropdown filters.
+    </p>
+
+    <div class="code-snippet">// JavaScript Implementation: Multi-Criteria Filter & Sort Logic
+function getFilteredStudents() {
+  const searchTerm = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+  const deptFilter = document.getElementById('deptFilter')?.value || '';
+  const statusFilter = document.getElementById('statusFilter')?.value || '';
+
+  return students.filter(student => {
+    const matchesSearch = 
+      student.fullName.toLowerCase().includes(searchTerm) ||
+      student.rollNo.toLowerCase().includes(searchTerm) ||
+      student.email.toLowerCase().includes(searchTerm) ||
+      student.department.toLowerCase().includes(searchTerm);
+
+    const matchesDept = !deptFilter || student.department === deptFilter;
+    const matchesStatus = !statusFilter || student.status === statusFilter;
+
+    return matchesSearch && matchesDept && matchesStatus;
+  });
+}
+
+function sortStudents() {
+  const sortVal = document.getElementById('sortBy')?.value || 'name_asc';
+  let filtered = getFilteredStudents();
+
+  filtered.sort((a, b) => {
+    if (sortVal === 'name_asc') return a.fullName.localeCompare(b.fullName);
+    if (sortVal === 'name_desc') return b.fullName.localeCompare(a.fullName);
+    if (sortVal === 'roll_asc') return a.rollNo.localeCompare(b.rollNo);
+    if (sortVal === 'cgpa_desc') return b.cgpa - a.cgpa;
+    if (sortVal === 'attendance_desc') return b.attendance - a.attendance;
+    return 0;
+  });
+
+  renderStudentTable(filtered);
+}</div>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 7</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 9: MODULE 3 ==================== -->
+  <div class="report-sheet page-break">
+    <h5 class="fw-bold text-primary">Problem Module 3: Academic CGPA &amp; Attendance Analytics Engine</h5>
+    <p>
+      <strong>Description:</strong> Design an analytical module that computes real-time academic indicators, including campus-wide average CGPA, overall attendance index, department distribution proportions, and performance bracket counts.
+    </p>
+
+    <div class="code-snippet">// Analytics Calculation & Chart Data Binding Engine
+function updateDashboardMetrics() {
+  const total = students.length;
+  document.getElementById('statTotalStudents').innerText = total;
+
+  if (total === 0) {
+    document.getElementById('statAvgCGPA').innerText = '0.00';
+    document.getElementById('statAvgAttendance').innerText = '0%';
+    document.getElementById('statDepartmentsCount').innerText = '0';
+    return;
+  }
+
+  // Calculate Cumulative CGPA
+  const sumCGPA = students.reduce((acc, curr) => acc + Number(curr.cgpa), 0);
+  const avgCGPA = (sumCGPA / total).toFixed(2);
+  document.getElementById('statAvgCGPA').innerText = avgCGPA;
+
+  // Calculate Average Attendance
+  const sumAtt = students.reduce((acc, curr) => acc + Number(curr.attendance), 0);
+  const avgAtt = (sumAtt / total).toFixed(1);
+  document.getElementById('statAvgAttendance').innerText = `${avgAtt}%`;
+
+  // Count Distinct Departments
+  const depts = new Set(students.map(s => s.department));
+  document.getElementById('statDepartmentsCount').innerText = depts.size;
+}
+
+function updateCharts() {
+  const deptCounts = {};
+  students.forEach(s => { deptCounts[s.department] = (deptCounts[s.department] || 0) + 1; });
+  deptChartInstance.data.labels = Object.keys(deptCounts);
+  deptChartInstance.data.datasets[0].data = Object.values(deptCounts);
+  deptChartInstance.update();
+}</div>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 8</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 10: MODULE 4 ==================== -->
+  <div class="report-sheet page-break">
+    <h5 class="fw-bold text-primary">Problem Module 4: Spring Boot RESTful Controller (Backend)</h5>
+    <p>
+      <strong>Description:</strong> Develop an enterprise REST API controller using Spring Boot covering GET, POST, PUT, and DELETE operations, enabling interoperability between web clients and the service layer.
+    </p>
+
+    <div class="code-snippet">package com.eduskills.sms.controller;
+
+import com.eduskills.sms.entity.Student;
+import com.eduskills.sms.service.StudentService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/v1/students")
+@CrossOrigin(origins = "*")
+public class StudentController {
+
+    @Autowired
+    private StudentService studentService;
+
+    @GetMapping
+    public ResponseEntity&lt;List&lt;Student&gt;&gt; getAllStudents() {
+        return ResponseEntity.ok(studentService.getAllStudents());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity&lt;Student&gt; getStudentById(@PathVariable Long id) {
+        return ResponseEntity.ok(studentService.getStudentById(id));
+    }
+
+    @PostMapping
+    public ResponseEntity&lt;Student&gt; createStudent(@RequestBody Student student) {
+        return ResponseEntity.ok(studentService.saveStudent(student));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity&lt;Student&gt; updateStudent(@PathVariable Long id, @RequestBody Student student) {
+        return ResponseEntity.ok(studentService.updateStudent(id, student));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; deleteStudent(@PathVariable Long id) {
+        studentService.deleteStudent(id);
+        return ResponseEntity.noContent().build();
+    }
+}</div>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 9</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 11: MODULE 5 ==================== -->
+  <div class="report-sheet page-break">
+    <h5 class="fw-bold text-primary">Problem Module 5: Hibernate JPA Entity &amp; MySQL Persistence</h5>
+    <p>
+      <strong>Description:</strong> Establish relational database mapping using Hibernate JPA annotations and construct a MySQL database schema with data integrity constraints.
+    </p>
+
+    <div class="code-snippet">package com.eduskills.sms.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+
+@Entity
+@Table(name = "students")
+public class Student {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank
+    @Column(name = "roll_no", unique = true, nullable = false, length = 30)
+    private String rollNo;
+
+    @NotBlank
+    @Column(name = "full_name", nullable = false, length = 100)
+    private String fullName;
+
+    @Email
+    @Column(unique = true, nullable = false, length = 100)
+    private String email;
+
+    @Column(nullable = false, length = 50)
+    private String department;
+
+    @Column(nullable = false)
+    private Integer semester;
+
+    @DecimalMin("0.0") @DecimalMax("10.0")
+    @Column(nullable = false)
+    private Double cgpa;
+
+    @DecimalMin("0.0") @DecimalMax("100.0")
+    @Column(nullable = false)
+    private Double attendance;
+
+    @Enumerated(EnumType.STRING)
+    private StudentStatus status = StudentStatus.ACTIVE;
+}</div>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 10</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 12: SECTIONS 8, 9, 10, 11 ==================== -->
+  <div class="report-sheet page-break">
+    <div class="section-title">8. Learning Outcomes</div>
+    <ul>
+      <li>Acquired practical mastery of responsive web design using semantic HTML5, modern CSS3 layout techniques, and Bootstrap 5 grid systems.</li>
+      <li>Developed proficiency in JavaScript DOM manipulation, event-driven client interactions, and persistent storage via LocalStorage.</li>
+      <li>Understood enterprise application architecture integrating Spring Boot REST controllers, Service layers, and Data JPA repositories.</li>
+      <li>Gained hands-on experience in relational schema design in MySQL, entity relationships, and Hibernate ORM configurations.</li>
+      <li>Learned collaborative Git practices and code repository management.</li>
+    </ul>
+
+    <div class="section-title">9. Challenges Faced &amp; Solutions</div>
+    <p>
+      <strong>Challenge 1: Real-time Multi-parameter Filtering:</strong> Ensuring instant filtering across multiple simultaneous inputs (search keyword, department dropdown, and status filter) without lag or DOM re-rendering glitches.<br>
+      <em>Solution:</em> Engineered a centralized filter pipeline that combines search strings and select states into a single array pass before rendering.
+    </p>
+    <p>
+      <strong>Challenge 2: Data Persistence without External Server Dependencies:</strong> Allowing immediate testing and demonstration in VS Code Live Server without requiring a running database server.<br>
+      <em>Solution:</em> Implemented a robust LocalStorage synchronization layer pre-loaded with realistic institutional sample data, alongside complete Spring Boot code for backend deployment.
+    </p>
+
+    <div class="section-title">10. Conclusion</div>
+    <p>
+      The <strong>Student Management System</strong> successfully fulfills all functional and technical objectives laid out in the AICTE – EduSkills Virtual Internship curriculum. The application provides an engaging, responsive interface for academic administrators, delivering rapid CRUD functionality, real-time analytics, and CSV export capabilities.
+    </p>
+
+    <div class="section-title">11. Future Scope</div>
+    <ul>
+      <li>Role-Based Access Control (RBAC) separating Student, Faculty, and Admin portals.</li>
+      <li>Automated PDF Hall Ticket and Semester Grade Card generator.</li>
+      <li>Integration with SMS/Email gateways for automated attendance alert notifications.</li>
+    </ul>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 11</span>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE 13: SECTIONS 12, 13 ==================== -->
+  <div class="report-sheet">
+    <div class="section-title">12. References</div>
+    <ol>
+      <li>Oracle Corporation. <em>Java SE Documentation and Specification</em>, Oracle Press.</li>
+      <li>Spring Framework Documentation. <em>Spring Boot Reference Guide</em>, VMware Tanzu.</li>
+      <li>Mozilla Developer Network (MDN). <em>Web Technologies Reference: HTML, CSS, and Modern JavaScript</em>.</li>
+      <li>Bootstrap Team. <em>Bootstrap 5.3 Documentation &amp; Component Guides</em>.</li>
+      <li>Joshua Bloch. <em>Effective Java (3rd Edition)</em>, Addison-Wesley Professional.</li>
+      <li>MySQL Documentation. <em>MySQL 8.0 Reference Manual</em>, Oracle Corporation.</li>
+    </ol>
+
+    <div class="section-title">13. Annexure</div>
+    <ul>
+      <li>AICTE – EduSkills Virtual Internship Selection &amp; Offer Letter</li>
+      <li>Internship Completion Certificate (AICTE Student ID: STU6900b70370ce51761654531)</li>
+      <li>Full Source Code Repository (Frontend + Backend Spring Boot specs)</li>
+    </ul>
+
+    <div class="mt-5 p-4 border rounded-3 bg-light text-center">
+      <h6 class="fw-bold text-navy mb-1">AICTE - EDUSKILLS VIRTUAL INTERNSHIP VERIFICATION</h6>
+      <p class="fs-xs text-muted mb-0">Project Title: Student Management System &bull; Candidate: Manjunath Reddy Dhanireddy</p>
+      <p class="fs-xs text-muted">Sreenidhi Institute of Science &amp; Technology &bull; Evaluated by EduSkills Academy</p>
+    </div>
+
+    <div class="sheet-meta-footer">
+      <span>AICTE Student ID: STU6900b70370ce51761654531</span>
+      <span>AICTE - EduSkills Virtual Internship Report</span>
+      <span>Page 12</span>
+    </div>
+  </div>
+
+</body>
+</html>
