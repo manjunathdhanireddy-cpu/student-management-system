@@ -1,13 +1,3 @@
-/**
- * Student Management System - Main Application Logic
- * AICTE - EduSkills Virtual Internship Project
- * Student: Manjunath Reddy Dhanireddy (STU6900b70370ce51761654531)
- *
- * Supports dual-mode data loading:
- * 1. Live Backend REST API (Node.js / Express / Spring Boot at http://localhost:3000)
- * 2. Seamless Browser LocalStorage Fallback (if backend server is not running)
- */
-
 const API_BASE_URL = 'http://localhost:8080/api/v1';
 
 // Initial Default Dataset (used as local fallback)
@@ -118,6 +108,19 @@ let cgpaChartInstance = null;
 let studentModalInstance = null;
 let viewModalInstance = null;
 
+// Get phone number from either frontend or backend property
+function getStudentPhone(student) {
+  return student.phoneNumber || student.phone || '';
+}
+
+// Convert backend student data into a format supported by the frontend
+function normalizeStudent(student) {
+  return {
+    ...student,
+    phone: getStudentPhone(student)
+  };
+}
+
 // Initialize on Document Load
 document.addEventListener('DOMContentLoaded', () => {
   // Initialize Bootstrap Modals
@@ -138,49 +141,54 @@ document.addEventListener('DOMContentLoaded', () => {
 // Update Server Status Badge in UI
 function updateServerStatusUI(connected, count) {
   isBackendConnected = connected;
+
   const badge = document.getElementById('serverStatusBadge');
   const storageInfo = document.getElementById('storageInfoBadge');
 
   if (connected) {
     if (badge) {
       badge.className = 'badge bg-success-subtle text-success border border-success-subtle px-2 py-1';
-      badge.innerHTML = `<i class="bi bi-broadcast text-success me-1"></i> Backend Online (Port 3000)`;
-      badge.title = 'Connected to Node.js / Spring REST server at http://localhost:3000';
+      badge.innerHTML = `<i class="bi bi-broadcast text-success me-1"></i> Backend Online (Port 8080)`;
+      badge.title = 'Connected to Spring Boot REST API at http://localhost:8080';
     }
+
     if (storageInfo) {
-      storageInfo.innerHTML = `<i class="bi bi-database-check text-success me-1"></i> Loaded <strong>${count}</strong> records live from Backend API (data/students.json)`;
+      storageInfo.innerHTML = `<i class="bi bi-database-check text-success me-1"></i> Loaded <strong>${count}</strong> records live from Spring Boot Backend API`;
     }
   } else {
     if (badge) {
       badge.className = 'badge bg-warning-subtle text-dark border border-warning-subtle px-2 py-1';
       badge.innerHTML = `<i class="bi bi-hdd-fill text-warning me-1"></i> Offline Mode (LocalStorage)`;
-      badge.title = 'Backend server offline. Run "node server.js" in project folder to connect.';
+      badge.title = 'Backend server offline. Start your Spring Boot backend on port 8080.';
     }
+
     if (storageInfo) {
-      storageInfo.innerHTML = `<i class="bi bi-hdd-stack text-warning me-1"></i> Server offline. Storing in browser LocalStorage. (Start with <code>node server.js</code>)`;
+      storageInfo.innerHTML = `<i class="bi bi-hdd-stack text-warning me-1"></i> Server offline. Storing in browser LocalStorage. Start the Spring Boot backend to connect.`;
     }
   }
 }
 
 // Check Backend Server and Load Records
 async function checkBackendAndLoad(notifyUser = false) {
-  try {
-    // Attempt fetch with a 2-second timeout
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 2000);
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 2000);
 
+  try {
     const response = await fetch(`${API_BASE_URL}/students`, {
       method: 'GET',
       headers: { 'Accept': 'application/json' },
       signal: controller.signal
     });
 
-    clearTimeout(timeoutId);
-
     if (response.ok) {
       const data = await response.json();
-      students = Array.isArray(data) ? data : [];
-      saveToLocalStorage(); // cache as backup
+
+      students = Array.isArray(data)
+        ? data.map(normalizeStudent)
+        : [];
+
+      saveToLocalStorage();
+
       updateServerStatusUI(true, students.length);
       renderStudentTable();
       updateDashboardMetrics();
@@ -189,10 +197,13 @@ async function checkBackendAndLoad(notifyUser = false) {
       if (notifyUser) {
         showToast(`Connected to backend server! Loaded ${students.length} students live.`);
       }
+
       return;
     }
   } catch (err) {
-    // Backend offline: fallback to local cache
+    // Backend offline: use LocalStorage fallback
+  } finally {
+    clearTimeout(timeoutId);
   }
 
   // Fallback to LocalStorage
@@ -200,16 +211,18 @@ async function checkBackendAndLoad(notifyUser = false) {
   updateServerStatusUI(false, students.length);
 
   if (notifyUser) {
-    showToast("Backend server offline (http://localhost:3000). Loaded from LocalStorage.");
+    showToast("Backend server offline (http://localhost:8080). Loaded from LocalStorage.");
   }
 }
 
 // LocalStorage Fallback Reader
 function loadFromLocalStorage() {
   const stored = localStorage.getItem('eduSkills_students_v1');
+
   if (stored) {
     try {
-      students = JSON.parse(stored);
+      const data = JSON.parse(stored);
+      students = Array.isArray(data) ? data.map(normalizeStudent) : [...INITIAL_STUDENTS];
     } catch (e) {
       students = [...INITIAL_STUDENTS];
       saveToLocalStorage();
@@ -224,47 +237,44 @@ function loadFromLocalStorage() {
   updateCharts();
 }
 
+// Save Data to LocalStorage
 function saveToLocalStorage() {
   localStorage.setItem('eduSkills_students_v1', JSON.stringify(students));
 }
 
-// Reset Data (calls backend if connected, else resets LocalStorage)
+// Reset Data
 async function resetToSampleData() {
-  if (!confirm("Reset student directory to default AICTE demo dataset?")) return;
+  if (!confirm("Reset student directory to default AICTE demo dataset?")) {
+    return;
+  }
 
+  // The Spring Boot backend does not currently have a reset endpoint.
+  // Do not pretend that resetting LocalStorage resets the database.
   if (isBackendConnected) {
-    try {
-      const res = await fetch(`${API_BASE_URL}/students/reset`, { method: 'POST' });
-      if (res.ok) {
-        const result = await res.json();
-        students = result.students || [...INITIAL_STUDENTS];
-        saveToLocalStorage();
-        renderStudentTable();
-        updateDashboardMetrics();
-        updateCharts();
-        showToast("Backend server database reset to default demo dataset!");
-        return;
-      }
-    } catch (e) {
-      console.warn("Backend reset failed, resetting locally", e);
-    }
+    alert("The backend reset feature is not available yet. Your database records have not been changed.");
+    return;
   }
 
   students = [...INITIAL_STUDENTS];
+
   saveToLocalStorage();
   renderStudentTable();
   updateDashboardMetrics();
   updateCharts();
+
   showToast("Reset to default internship dataset successfully!");
 }
 
 // Calculate initials for Avatar
 function getInitials(name) {
   if (!name) return "ST";
+
   const parts = name.trim().split(" ");
+
   if (parts.length >= 2) {
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
+
   return parts[0].substring(0, 2).toUpperCase();
 }
 
@@ -289,18 +299,34 @@ function renderStudentTable(dataToRender = null) {
 
     // Status Badge Color
     let statusBadgeClass = 'bg-success-subtle text-success border border-success-subtle';
-    if (student.status === 'Inactive') statusBadgeClass = 'bg-danger-subtle text-danger border border-danger-subtle';
-    if (student.status === 'Graduated') statusBadgeClass = 'bg-primary-subtle text-primary border border-primary-subtle';
+
+    if (student.status === 'Inactive') {
+      statusBadgeClass = 'bg-danger-subtle text-danger border border-danger-subtle';
+    }
+
+    if (student.status === 'Graduated') {
+      statusBadgeClass = 'bg-primary-subtle text-primary border border-primary-subtle';
+    }
 
     // CGPA Badge Color
     let cgpaBadgeClass = 'text-success fw-bold';
-    if (student.cgpa < 7.5) cgpaBadgeClass = 'text-warning fw-bold';
-    if (student.cgpa < 6.0) cgpaBadgeClass = 'text-danger fw-bold';
+
+    if (student.cgpa < 7.5) {
+      cgpaBadgeClass = 'text-warning fw-bold';
+    }
+
+    if (student.cgpa < 6.0) {
+      cgpaBadgeClass = 'text-danger fw-bold';
+    }
 
     // Attendance Color
     let attBadgeClass = 'bg-success';
-    if (student.attendance < 75) attBadgeClass = 'bg-danger';
-    else if (student.attendance < 85) attBadgeClass = 'bg-warning';
+
+    if (student.attendance < 75) {
+      attBadgeClass = 'bg-danger';
+    } else if (student.attendance < 85) {
+      attBadgeClass = 'bg-warning';
+    }
 
     tr.innerHTML = `
       <td>
@@ -347,6 +373,7 @@ function renderStudentTable(dataToRender = null) {
         </div>
       </td>
     `;
+
     tbody.appendChild(tr);
   });
 
@@ -360,7 +387,7 @@ function getFilteredStudents() {
   const statusFilter = document.getElementById('statusFilter')?.value || '';
 
   return students.filter(s => {
-    const matchesSearch = 
+    const matchesSearch =
       s.fullName.toLowerCase().includes(searchTerm) ||
       s.rollNo.toLowerCase().includes(searchTerm) ||
       s.email.toLowerCase().includes(searchTerm) ||
@@ -388,6 +415,7 @@ function sortStudents() {
     if (sortVal === 'cgpa_desc') return b.cgpa - a.cgpa;
     if (sortVal === 'cgpa_asc') return a.cgpa - b.cgpa;
     if (sortVal === 'attendance_desc') return b.attendance - a.attendance;
+
     return 0;
   });
 
@@ -397,6 +425,7 @@ function sortStudents() {
 // Dashboard Statistics Calculation
 function updateDashboardMetrics() {
   const total = students.length;
+
   document.getElementById('statTotalStudents').innerText = total;
 
   if (total === 0) {
@@ -408,19 +437,23 @@ function updateDashboardMetrics() {
 
   const sumCGPA = students.reduce((acc, curr) => acc + Number(curr.cgpa), 0);
   const avgCGPA = (sumCGPA / total).toFixed(2);
+
   document.getElementById('statAvgCGPA').innerText = avgCGPA;
 
   const sumAtt = students.reduce((acc, curr) => acc + Number(curr.attendance), 0);
   const avgAtt = (sumAtt / total).toFixed(1);
+
   document.getElementById('statAvgAttendance').innerText = `${avgAtt}%`;
 
   const depts = new Set(students.map(s => s.department));
+
   document.getElementById('statDepartmentsCount').innerText = depts.size;
 }
 
 // Chart.js Visualizations
 function initCharts() {
   const ctxDept = document.getElementById('deptChart').getContext('2d');
+
   deptChartInstance = new Chart(ctxDept, {
     type: 'doughnut',
     data: {
@@ -438,7 +471,13 @@ function initCharts() {
       plugins: {
         legend: {
           position: 'right',
-          labels: { boxWidth: 12, font: { size: 11, family: 'Plus Jakarta Sans' } }
+          labels: {
+            boxWidth: 12,
+            font: {
+              size: 11,
+              family: 'Plus Jakarta Sans'
+            }
+          }
         }
       },
       cutout: '65%'
@@ -446,6 +485,7 @@ function initCharts() {
   });
 
   const ctxCgpa = document.getElementById('cgpaChart').getContext('2d');
+
   cgpaChartInstance = new Chart(ctxCgpa, {
     type: 'bar',
     data: {
@@ -461,15 +501,22 @@ function initCharts() {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { display: false }
+        legend: {
+          display: false
+        }
       },
       scales: {
         y: {
           beginAtZero: true,
-          ticks: { stepSize: 1, precision: 0 }
+          ticks: {
+            stepSize: 1,
+            precision: 0
+          }
         },
         x: {
-          grid: { display: false }
+          grid: {
+            display: false
+          }
         }
       }
     }
@@ -482,6 +529,7 @@ function updateCharts() {
   if (!deptChartInstance || !cgpaChartInstance) return;
 
   const deptCounts = {};
+
   students.forEach(s => {
     deptCounts[s.department] = (deptCounts[s.department] || 0) + 1;
   });
@@ -491,8 +539,10 @@ function updateCharts() {
   deptChartInstance.update();
 
   let c1 = 0, c2 = 0, c3 = 0, c4 = 0;
+
   students.forEach(s => {
     const g = Number(s.cgpa);
+
     if (g < 7.0) c1++;
     else if (g < 8.0) c2++;
     else if (g < 9.0) c3++;
@@ -502,7 +552,6 @@ function updateCharts() {
   cgpaChartInstance.data.datasets[0].data = [c1, c2, c3, c4];
   cgpaChartInstance.update();
 }
-
 // Modal Handlers
 function openAddModal() {
   document.getElementById('studentForm').reset();
@@ -513,7 +562,9 @@ function openAddModal() {
 }
 
 function editStudent(id) {
-  const student = students.find(s => s.id === id);
+  // Compare IDs as strings because Java returns numeric IDs
+  const student = students.find(s => String(s.id) === String(id));
+
   if (!student) return;
 
   document.getElementById('studentId').value = student.id;
@@ -521,7 +572,7 @@ function editStudent(id) {
   document.getElementById('rollNo').disabled = true;
   document.getElementById('fullName').value = student.fullName;
   document.getElementById('email').value = student.email;
-  document.getElementById('phone').value = student.phone || '';
+  document.getElementById('phone').value = getStudentPhone(student);
   document.getElementById('department').value = student.department;
   document.getElementById('semester').value = student.semester;
   document.getElementById('cgpa').value = student.cgpa;
@@ -549,11 +600,12 @@ async function handleStudentFormSubmit(event) {
   const attendance = parseFloat(document.getElementById('attendance').value);
   const status = document.getElementById('status').value;
 
+  // Java entity uses phoneNumber, not phone
   const payload = {
     rollNo,
     fullName,
     email,
-    phone,
+    phoneNumber: phone,
     department,
     semester,
     cgpa,
@@ -567,33 +619,48 @@ async function handleStudentFormSubmit(event) {
         // PUT /api/v1/students/:id
         const res = await fetch(`${API_BASE_URL}/students/${id}`, {
           method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json'
+          },
           body: JSON.stringify(payload)
         });
+
         if (res.ok) {
-          const updated = await res.json();
-          const idx = students.findIndex(s => s.id === id);
-          if (idx !== -1) students[idx] = updated;
+          const updated = normalizeStudent(await res.json());
+
+          const idx = students.findIndex(
+            s => String(s.id) === String(id)
+          );
+
+          if (idx !== -1) {
+            students[idx] = updated;
+          }
+
           showToast(`Student ${fullName} updated on Backend Server!`);
         } else {
           const errData = await res.json();
-          alert(errData.error || "Failed to update record on server.");
+          alert(errData.error || errData.message || "Failed to update record on server.");
           return;
         }
       } else {
         // POST /api/v1/students
         const res = await fetch(`${API_BASE_URL}/students`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: {
+            'Content-Type': 'application/json'
+          },
           body: JSON.stringify(payload)
         });
+
         if (res.ok) {
-          const created = await res.json();
+          const created = normalizeStudent(await res.json());
+
           students.unshift(created);
+
           showToast(`New student ${fullName} saved to Backend Server!`);
         } else {
           const errData = await res.json();
-          alert(errData.error || "Failed to create student on server.");
+          alert(errData.error || errData.message || "Failed to create student on server.");
           return;
         }
       }
@@ -603,6 +670,7 @@ async function handleStudentFormSubmit(event) {
       renderStudentTable();
       updateDashboardMetrics();
       updateCharts();
+
       return;
     } catch (err) {
       console.warn("Backend error during submit, using local fallback", err);
@@ -611,9 +679,17 @@ async function handleStudentFormSubmit(event) {
 
   // LocalStorage Fallback Logic
   if (id) {
-    const idx = students.findIndex(s => s.id === id);
+    const idx = students.findIndex(
+      s => String(s.id) === String(id)
+    );
+
     if (idx !== -1) {
-      students[idx] = { ...students[idx], ...payload };
+      students[idx] = {
+        ...students[idx],
+        ...payload,
+        phone: phone
+      };
+
       showToast(`Student ${fullName} updated locally!`);
     }
   } else {
@@ -621,8 +697,15 @@ async function handleStudentFormSubmit(event) {
       alert(`Student with Roll Number "${rollNo}" already exists!`);
       return;
     }
-    const newStudent = { id: Date.now().toString(), ...payload };
+
+    const newStudent = {
+      id: Date.now().toString(),
+      ...payload,
+      phone: phone
+    };
+
     students.unshift(newStudent);
+
     showToast(`New student ${fullName} registered locally!`);
   }
 
@@ -633,8 +716,11 @@ async function handleStudentFormSubmit(event) {
   updateCharts();
 }
 
+// View Student Details
 function viewStudent(id) {
-  const student = students.find(s => s.id === id);
+  // Compare IDs as strings because Java returns numeric IDs
+  const student = students.find(s => String(s.id) === String(id));
+
   if (!student) return;
 
   document.getElementById('viewAvatar').innerText = getInitials(student.fullName);
@@ -645,11 +731,13 @@ function viewStudent(id) {
   document.getElementById('viewCGPA').innerText = `${Number(student.cgpa).toFixed(2)} / 10.0`;
   document.getElementById('viewAttendance').innerText = `${student.attendance}%`;
   document.getElementById('viewEmail').innerText = student.email;
-  document.getElementById('viewPhone').innerText = student.phone || 'N/A';
+  document.getElementById('viewPhone').innerText = getStudentPhone(student) || 'N/A';
 
   const badge = document.getElementById('viewStatusBadge');
+
   badge.innerText = student.status;
-  badge.className = student.status === 'Active' 
+
+  badge.className = student.status === 'Active'
     ? 'badge bg-success-subtle text-success border border-success-subtle px-3 py-1 mb-4'
     : 'badge bg-secondary-subtle text-secondary border px-3 py-1 mb-4';
 
@@ -658,7 +746,8 @@ function viewStudent(id) {
 
 // Delete Record (Connects to Backend REST API or LocalStorage)
 async function deleteStudent(id) {
-  const student = students.find(s => s.id === id);
+  const student = students.find(s => String(s.id) === String(id));
+
   if (!student) return;
 
   if (!confirm(`Are you sure you want to delete student "${student.fullName}" (${student.rollNo})?`)) {
@@ -667,14 +756,25 @@ async function deleteStudent(id) {
 
   if (isBackendConnected) {
     try {
-      const res = await fetch(`${API_BASE_URL}/students/${id}`, { method: 'DELETE' });
+      const res = await fetch(`${API_BASE_URL}/students/${id}`, {
+        method: 'DELETE'
+      });
+
       if (res.ok) {
-        students = students.filter(s => s.id !== id);
+        students = students.filter(
+          s => String(s.id) !== String(id)
+        );
+
         saveToLocalStorage();
         renderStudentTable();
         updateDashboardMetrics();
         updateCharts();
+
         showToast(`Record for ${student.fullName} deleted from Backend Server!`);
+
+        return;
+      } else {
+        alert("Failed to delete student from the backend server.");
         return;
       }
     } catch (err) {
@@ -682,12 +782,16 @@ async function deleteStudent(id) {
     }
   }
 
-  // Local fallback
-  students = students.filter(s => s.id !== id);
+  // LocalStorage fallback
+  students = students.filter(
+    s => String(s.id) !== String(id)
+  );
+
   saveToLocalStorage();
   renderStudentTable();
   updateDashboardMetrics();
   updateCharts();
+
   showToast(`Record for ${student.fullName} deleted locally.`);
 }
 
@@ -699,6 +803,7 @@ function exportToCSV() {
   }
 
   let csvContent = "data:text/csv;charset=utf-8,";
+
   csvContent += "Roll Number,Full Name,Email,Phone,Department,Semester,CGPA,Attendance %,Status\n";
 
   students.forEach(s => {
@@ -706,20 +811,23 @@ function exportToCSV() {
       `"${s.rollNo}"`,
       `"${s.fullName}"`,
       `"${s.email}"`,
-      `"${s.phone || ''}"`,
+      `"${getStudentPhone(s)}"`,
       `"${s.department}"`,
       s.semester,
       s.cgpa,
       s.attendance,
       `"${s.status}"`
     ].join(",");
+
     csvContent += row + "\n";
   });
 
   const encodedUri = encodeURI(csvContent);
   const link = document.createElement("a");
+
   link.setAttribute("href", encodedUri);
   link.setAttribute("download", `AICTE_Student_Records_${new Date().toISOString().slice(0, 10)}.csv`);
+
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -729,13 +837,18 @@ function exportToCSV() {
 
 // Export to JSON
 function exportToJSON() {
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(students, null, 2));
+  const dataStr = "data:text/json;charset=utf-8," +
+    encodeURIComponent(JSON.stringify(students, null, 2));
+
   const link = document.createElement('a');
+
   link.setAttribute("href", dataStr);
   link.setAttribute("download", `students_data_${new Date().toISOString().slice(0, 10)}.json`);
+
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+
   showToast("Exported data to JSON!");
 }
 
@@ -747,16 +860,32 @@ function printTable() {
 // Toast Notification
 function showToast(message) {
   const toastEl = document.getElementById('liveToast');
-  document.getElementById('toastMessage').innerHTML = `<i class="bi bi-check-circle-fill text-success me-2"></i> ${message}`;
-  const toast = new bootstrap.Toast(toastEl, { delay: 3500 });
+
+  document.getElementById('toastMessage').innerHTML =
+    `<i class="bi bi-check-circle-fill text-success me-2"></i> ${message}`;
+
+  const toast = new bootstrap.Toast(toastEl, {
+    delay: 3500
+  });
+
   toast.show();
 }
 
 // Clock Widget
 function updateClock() {
   const badge = document.getElementById('currentTimeBadge');
+
   if (badge) {
     const now = new Date();
-    badge.innerHTML = `<i class="bi bi-clock me-1"></i> ${now.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' })} | ${now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}`;
+
+    badge.innerHTML =
+      `<i class="bi bi-clock me-1"></i> ${now.toLocaleDateString('en-IN', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      })} | ${now.toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit'
+      })}`;
   }
 }
