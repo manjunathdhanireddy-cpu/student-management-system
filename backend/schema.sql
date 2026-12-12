@@ -12,7 +12,6 @@ CREATE DATABASE IF NOT EXISTS student_management_db
   COLLATE utf8mb4_unicode_ci;
 
 USE student_management_db;
-
 -- Students Table
 CREATE TABLE IF NOT EXISTS students (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

@@ -1,120 +1,115 @@
-# Student Management System (SMS)
-### 8-Week AICTE – EduSkills Virtual Internship Final Project
+Student Management System
 
-- **Candidate Name:** Manjunath Reddy Dhanireddy
-- **AICTE Student ID:** `STU6900b70370ce51761654531`
-- **Institution:** Sreenidhi Institute of Science & Technology
-- **Program & Branch:** B.Tech (Computer Science and Engineering)
-- **Internship Duration:** 8 Weeks (Jun 2026 - Jul 2026)
-- **Supported by:** EduSkills Academy
-- **Mentor:** Sagarabala Behera, Mentor, EduSkills Academy
+A Student Management System developed as part of the 8-Week AICTE – EduSkills Virtual Internship.
 
----
+Technologies Used
 
-## 🚀 Quick Start Guide (Run with Live Server & Backend Server)
+Frontend
 
-### Step 1: Open the Project in VS Code
-1. Open Visual Studio Code.
-2. Click **File > Open Folder...**
-3. Select this directory:
-   `C:\Users\manjunath reddy\.gemini\antigravity\scratch\student-management-system`
+- HTML
+- CSS
+- JavaScript
+- Bootstrap
+- Chart.js
 
----
+Backend
 
-### Step 2: Start the Backend REST API Server
-The backend is built with pure Node.js (no `npm install` required!).
-1. Open the built-in terminal in VS Code (`Ctrl + ~` or **Terminal > New Terminal**).
-2. Run:
-   ```bash
-   node server.js
-   ```
-   *(Or on Windows, simply double-click [`start-server.bat`](file:///C:/Users/manjunath%20reddy/.gemini/antigravity/scratch/student-management-system/start-server.bat)).*
-3. You will see:
-   ```text
-   =============================================================
-     AICTE - EduSkills Student Management System Backend Server
-     Candidate: Manjunath Reddy Dhanireddy (STU6900b70370ce51761654531)
-     Server running live at: http://localhost:3000
-     REST API endpoint:      http://localhost:3000/api/v1/students
-     Health Check:           http://localhost:3000/api/v1/health
-   =============================================================
-   ```
-4. All student registrations, updates, and deletions will be automatically persisted to disk in [`data/students.json`](file:///C:/Users/manjunath%20reddy/.gemini/antigravity/scratch/student-management-system/data/students.json).
+- Java
+- Spring Boot
+- Spring Data JPA
+- Maven
 
----
+Database
 
-### Step 3: Launch Frontend with "Live Server"
-1. In the VS Code Explorer, right-click on [**`index.html`**](file:///C:/Users/manjunath%20reddy/.gemini/antigravity/scratch/student-management-system/index.html).
-2. Select **"Open with Live Server"** (or press `Alt + L, Alt + O`).
-3. Your browser will open `http://127.0.0.1:5500/index.html`.
-4. You will see the green status badge:
-   `🟢 Backend Online (Port 3000) - Loaded records live from Backend API`.
-5. Any student you add, edit, or delete will make live REST API requests (`POST`, `PUT`, `DELETE`) directly to the backend server!
+- MySQL
 
-> **Note:** If you run without starting `node server.js`, the app gracefully switches to **Offline Mode (LocalStorage)** so you can still test all features seamlessly without error.
+Features
 
----
+- Add, view, update and delete student records
+- Search and filter student records
+- Dashboard statistics and charts
+- Export student data to CSV and JSON
+- Generate PDF reports
+- LocalStorage fallback when the backend is unavailable
 
-### Step 4: View & Print the Official AICTE Project Report
-1. In VS Code, right-click on [**`report.html`**](file:///C:/Users/manjunath%20reddy/.gemini/antigravity/scratch/student-management-system/report.html) -> **"Open with Live Server"** (or click the yellow **"Project Report (PDF)"** navbar link in the live app).
-2. Click **"Print / Save as PDF"** at the top right to print or export the 13-page formal report.
+Project Structure
 
----
-
-## 📁 Project Directory Structure
-
-```text
 student-management-system/
-│
-├── server.js             # Pure Node.js REST API Server (port 3000, zero-dependency)
-├── start-server.bat      # Windows 1-click batch launcher for backend server
-├── index.html            # Main Single-Page Web Application (Dashboard + Student Directory)
-├── report.html           # 13-Page AICTE - EduSkills Virtual Internship Project Report (Print to PDF)
-├── README.md             # Project documentation and quick start guide
-│
-├── data/
-│   └── students.json     # Persistent database storage on backend disk
-│
+├── backend/
+│   ├── src/
+│   └── pom.xml
 ├── css/
-│   └── style.css         # Custom modern styling, color schemes, responsive rules
-│
+├── data/
 ├── js/
-│   └── app.js            # JavaScript / jQuery logic: dual-mode REST fetch & LocalStorage CRUD
-│
-└── backend/              # Enterprise Java Spring Boot Architecture (Weeks 5 - 8)
-    ├── Student.java           # JPA Entity with Hibernate validation annotations
-    ├── StudentRepository.java # Spring Data JPA repository with custom queries
-    ├── StudentService.java    # Business logic service layer
-    ├── StudentController.java # Spring Boot REST Controller (@RestController)
-    └── schema.sql             # Relational MySQL 8.0 database schema and seed data
-```
+├── .github/
+│   └── workflows/
+├── index.html
+├── report.html
+└── README.md
 
----
+Requirements
 
-## 📡 Backend REST API Specifications
+- Java JDK
+- Maven
+- MySQL Server
+- MySQL Workbench (recommended)
+- Git
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| **`GET`** | `/api/v1/health` | Health check endpoint returning server status & timestamp |
-| **`GET`** | `/api/v1/students` | Retrieve all student records (supports `?q=`, `?department=`, `?status=`) |
-| **`GET`** | `/api/v1/students/:id` | Retrieve single student by ID or Roll Number |
-| **`POST`** | `/api/v1/students` | Register new student (with duplicate roll number prevention) |
-| **`PUT`** | `/api/v1/students/:id` | Update existing student record |
-| **`DELETE`** | `/api/v1/students/:id` | Delete student record |
-| **`GET`** | `/api/v1/students/stats` | Academic analytics (Avg CGPA, Avg Attendance, Department count) |
-| **`POST`** | `/api/v1/students/reset` | Reset database to default AICTE demo records |
+Database Setup
 
----
+1. Start MySQL Server.
+2. Open MySQL Workbench.
+3. Create the database:
 
-## 🌟 8-Week AICTE – EduSkills Curriculum Mapping
+CREATE DATABASE student_management_db;
 
-| Week | Module | Implementation Feature |
-| :--- | :--- | :--- |
-| **Week 1** | **HTML5** | Semantic structure (`<nav>`, `<main>`, `<section>`, `<footer>`), accessible modal registration forms, structured tables. |
-| **Week 2** | **CSS3** | Modern color palette, custom responsive Flexbox/Grid layouts, badge pills, glassmorphism cards. |
-| **Week 3** | **Bootstrap 5** | Responsive layout, Navbar, interactive Modals (Add, Edit, View), Progress bars, and Icons. |
-| **Week 4** | **JavaScript & jQuery** | Full REST fetch integration, instant search, multi-criteria filtering, Chart.js visual graphs, and LocalStorage persistence. |
-| **Week 5** | **Core Java** | Object-Oriented design, `Student` class model, collections, and input validation handling. |
-| **Week 6** | **Advanced Java** | Multi-tier architecture, PreparedStatement queries, and RESTful service contracts. |
-| **Week 7** | **Spring Boot** | REST API endpoints (`@GetMapping`, `@PostMapping`, `@PutMapping`, `@DeleteMapping`), dependency injection (`@Autowired`). |
-| **Week 8** | **Hibernate & MySQL** | JPA Entity mappings (`@Entity`, `@Table`, `@Id`), ACID transactions, MySQL table constraints, and Git versioning. |
+Running the Backend
+
+1. Clone the repository:
+
+git clone https://github.com/manjunathdhanireddy-cpu/student-management-system.git
+
+2. Open the project folder in VS Code.
+3. Open a terminal and configure your database environment variables in PowerShell:
+
+$env:DB_URL="jdbc:mysql://localhost:3306/student_management_db"
+$env:DB_USERNAME="root"
+$env:DB_PASSWORD="your_mysql_password"
+
+4. Navigate to the backend:
+
+cd backend
+
+5. Start Spring Boot:
+
+mvn spring-boot:run
+
+The backend runs at:
+
+"http://localhost:8080"
+
+API endpoint:
+
+"http://localhost:8080/api/v1/students"
+
+Running the Frontend
+
+Open "index.html" using VS Code Live Server, or visit the deployed GitHub Pages website:
+
+https://manjunathdhanireddy-cpu.github.io/student-management-system/
+
+To use the database features, each visitor must run their own Spring Boot backend and MySQL database on their computer. Student records are stored in that visitor's own database.
+
+If the backend is unavailable, the frontend uses browser LocalStorage as a fallback.
+
+Important
+
+- Never upload your ".env" file or database passwords to GitHub.
+- Do not use real or confidential student information in the public demo.
+- GitHub Pages hosts the frontend; it does not host the Spring Boot backend or MySQL database.
+
+Internship Information
+
+AICTE – EduSkills Virtual Internship
+Institution: Sreenidhi Institute of Science & Technology
+Branch: Computer Science and Engineering
