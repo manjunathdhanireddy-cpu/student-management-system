@@ -76,11 +76,10 @@
     <div class="container-fluid px-lg-4 d-flex flex-wrap align-items-center justify-content-between gap-2">
       <div class="d-flex align-items-center gap-3">
         <span class="badge bg-dark-subtle text-dark border px-2 py-1">
-          <i class="bi bi-shield-check text-primary me-1"></i> AICTE ID: STU6900b70370ce51761654531
+         <i class="bi bi-shield-check text-primary me-1"></i> AICTE – EduSkills Virtual Internship
         </span>
         <span class="text-muted fs-sm d-none d-md-inline">
-          <strong>Student:</strong> Manjunath Reddy Dhanireddy | <strong>Institution:</strong> Sreenidhi Institute of Science & Technology
-        </span>
+        <strong>Student:</strong> Student Management System Project | <strong>Institution:</strong> Sreenidhi Institute of Science & Technology
       </div>
       <div class="d-flex align-items-center gap-2">
         <span id="serverStatusBadge" class="badge bg-light text-secondary border px-2 py-1" title="Backend API status">
@@ -526,10 +525,10 @@ CREATE TABLE IF NOT EXISTS students (
 -- Seed Initial Data
 INSERT INTO students (roll_no, full_name, email, phone_number, department, semester, cgpa, attendance, status)
 VALUES 
-('22SN1A0501', 'Manjunath Reddy Dhanireddy', 'manjunath.reddy@sreenidhi.edu.in', '+91 9876543210', 'Computer Science', 6, 9.42, 94.5, 'ACTIVE'),
-('22SN1A0502', 'Aarav Sharma', 'aarav.sharma@sreenidhi.edu.in', '+91 9845123456', 'Computer Science', 6, 8.85, 91.0, 'ACTIVE'),
-('22SN1A1201', 'Ananya Iyer', 'ananya.iyer@sreenidhi.edu.in', '+91 9712345678', 'Information Technology', 5, 9.15, 96.0, 'ACTIVE'),
-('22SN1A0401', 'Rohan Verma', 'rohan.verma@sreenidhi.edu.in', '+91 9923456789', 'Electronics & Communication', 4, 8.40, 87.5, 'ACTIVE');</code></pre>
+('22SN1A0501', 'Demo Student', 'demo.student@example.com', '+91 9876543210', 'Computer Science', 6, 9.42, 94.50, 'Active'),
+('22SN1A0502', 'Aarav Sharma', 'aarav.sharma@example.com', '+91 9845123456', 'Computer Science', 6, 8.85, 91.0, 'ACTIVE'),
+('22SN1A1201', 'Ananya Iyer', 'ananya.iyer@example.com', '+91 9712345678', 'Information Technology', 5, 9.15, 96.0, 'ACTIVE'),
+('22SN1A0401', 'Rohan Verma', 'rohan.verma@example.com', '+91 9923456789', 'Electronics & Communication', 4, 8.40, 87.5, 'ACTIVE');</code></pre>
             </div>
           </div>
         </div>
@@ -563,7 +562,7 @@ VALUES
                 <label for="fullName" class="form-label fs-xs fw-bold text-secondary text-uppercase">Full Name *</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light"><i class="bi bi-person text-muted"></i></span>
-                  <input type="text" class="form-control" id="fullName" placeholder="e.g. Manjunath Reddy" required>
+                  <input type="text" class="form-control" id="fullName" placeholder="e.g.Demo Student " required>
                 </div>
               </div>
 
@@ -571,7 +570,7 @@ VALUES
                 <label for="email" class="form-label fs-xs fw-bold text-secondary text-uppercase">Email Address *</label>
                 <div class="input-group">
                   <span class="input-group-text bg-light"><i class="bi bi-envelope text-muted"></i></span>
-                  <input type="email" class="form-control" id="email" placeholder="student@sreenidhi.edu.in" required>
+                  <input type="email" class="form-control" id="email" placeholder="student@example.com" required>
                 </div>
               </div>
               <div class="col-md-6">
@@ -644,7 +643,7 @@ VALUES
         </div>
         <div class="modal-body p-4 text-center">
           <div class="student-avatar-lg mx-auto mb-3" id="viewAvatar">MR</div>
-          <h5 class="fw-bold text-navy mb-0" id="viewName">Manjunath Reddy</h5>
+          <h5 class="fw-bold text-navy mb-0" id="viewName">Demo Student</h5>
           <p class="text-muted fs-sm mb-2" id="viewRoll">Roll No: 22SN1A0501</p>
           <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-1 mb-4" id="viewStatusBadge">Active</span>
 
@@ -676,7 +675,7 @@ VALUES
             <div class="col-12">
               <div class="p-2 border rounded-2 bg-light">
                 <span class="fs-2xs text-muted text-uppercase fw-bold d-block">Email</span>
-                <span class="fs-sm text-navy" id="viewEmail">manjunath.reddy@sreenidhi.edu.in</span>
+                <span class="fs-sm text-navy" id="viewEmail">demo.student@example.com</span>
               </div>
             </div>
             <div class="col-12">
@@ -709,7 +708,7 @@ VALUES
   <!-- Footer -->
   <footer class="bg-white border-top py-3 text-center fs-xs text-muted mt-5">
     <div class="container">
-      <div>AICTE - EduSkills Virtual Internship Project | Developed by <strong>Manjunath Reddy Dhanireddy</strong> (STU6900b70370ce51761654531)</div>
+<div>AICTE - EduSkills Virtual Internship Project | Student Management System</div>
       <div class="mt-1">Sreenidhi Institute of Science & Technology &bull; Guided by Mentor Sagarabala Behera &bull; Jun 2026 - Jul 2026</div>
     </div>
   </footer>

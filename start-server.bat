@@ -1,11 +1,13 @@
 @echo off
-title EduSkills SMS Backend Server
-echo =============================================================
-echo   AICTE - EduSkills Student Management System Backend Server
-echo   Candidate: Manjunath Reddy Dhanireddy (STU6900b70370ce51761654531)
-echo   Institution: Sreenidhi Institute of Science and Technology
-echo =============================================================
-echo Starting Node.js REST API Server on http://localhost:3000 ...
+title EduSkills Student Management System
+
+echo ==============================================
+echo   Student Management System
+echo   Backend: Spring Boot
+echo   API Port: 8080
+echo ==============================================
 echo.
-node server.js
+echo Start the backend from the backend folder using:
+echo mvn spring-boot:run
+echo.
 pause

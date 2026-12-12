@@ -7,7 +7,6 @@ import java.time.LocalDate;
 /**
  * Student JPA Entity
  * AICTE - EduSkills Virtual Internship: Week 8 Hibernate & JPA Module
- * Student: Manjunath Reddy Dhanireddy (STU6900b70370ce51761654531)
  */
 @Entity
 @Table(name = "students")
